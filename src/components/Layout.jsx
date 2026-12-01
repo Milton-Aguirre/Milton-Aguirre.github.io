@@ -55,7 +55,7 @@ export default function Layout({ children, title, description }) {
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center justify-between gap-3">
             <Link to={to('/')} className="flex items-center gap-3">
-              <img src="/Logo_site_192.png" alt="" width="48" height="48" className="size-12 rounded-full ring-2 ring-white/30" />
+              <img src={`${import.meta.env.BASE_URL}Logo_site_192.png`} alt="" width="48" height="48" className="size-12 rounded-full ring-2 ring-white/30" />
               <div>
                 <p className="text-xl leading-tight font-bold">Milton Aguirre</p>
                 <p className="text-sm text-white/80">{t.layout.subtitle}</p>

@@ -19,8 +19,8 @@ export default function PainelLuzes() {
   const { n, luzes, minimo, cliques } = estado;
 
   useEffect(() => {
-    somClique.current = new Audio('/sounds/clickV2.mp3');
-    somVitoria.current = new Audio('/sounds/win.mp3');
+    somClique.current = new Audio(`${import.meta.env.BASE_URL}sounds/clickV2.mp3`);
+    somVitoria.current = new Audio(`${import.meta.env.BASE_URL}sounds/win.mp3`);
   }, []);
 
   const ms = useMemo(() => mascaras(n), [n]);
