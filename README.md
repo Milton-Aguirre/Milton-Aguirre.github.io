@@ -1,70 +1,39 @@
-# Getting Started with Create React App
+# Milton Aguirre · site pessoal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Site pessoal publicado em <https://milton-aguirre.github.io/>: biografia, eventos da ICMAM, trabalhos acadêmicos, disciplinas e jogos matemáticos.
 
-## Available Scripts
+Feito com React 19, Vite, React Router e Tailwind CSS v4.
 
-In the project directory, you can run:
+## Rodando localmente
 
-### `npm start`
+```bash
+npm install
+npm run dev       # servidor de desenvolvimento em http://localhost:5173
+npm run lint      # verifica o código
+npm run build     # gera o site em dist/
+npm run preview   # serve o build de dist/ para conferir antes de publicar
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Deploy
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+O deploy é automático: cada push na `main` roda o workflow `.github/workflows/deploy.yml`, que faz lint, build e publica no GitHub Pages. Pull requests para a `main` rodam só lint e build.
 
-### `npm test`
+O build gera também um `404.html` (cópia do `index.html`), para que as rotas `/disciplinas` e `/jogos` funcionem ao recarregar a página.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Idiomas
 
-### `npm run build`
+O site tem três versões: português em `/`, espanhol em `/es` e inglês em `/en` (por exemplo, `/es/jogos`). Todos os textos ficam em `src/i18n/translations.js`; ao adicionar um texto novo, inclua-o nos três idiomas. Nomes de eventos, instituições e títulos de trabalhos acadêmicos ficam no idioma original.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Onde editar
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| O quê | Arquivo |
+|---|---|
+| Cabeçalho, menu e rodapé (redes sociais) | `src/components/Layout.jsx` |
+| Biografia | `src/components/biography.jsx` |
+| Eventos | `src/components/events.jsx` |
+| Links | `src/components/links.jsx` |
+| Títulos (TCCs, dissertação) | `src/components/portfolio.jsx` |
+| Disciplinas (PDFs em `public/pdfs/`) | `src/components/disciplinas.jsx` |
+| Textos em PT, ES e EN | `src/i18n/translations.js` |
+| Cores do site | `@theme` em `src/index.css` |
+| Título, descrição e prévia para redes sociais | `index.html` |

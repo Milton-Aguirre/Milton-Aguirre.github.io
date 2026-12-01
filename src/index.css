@@ -1,23 +1,30 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+
+/* Paleta do site (mesma identidade visual de antes).
+   Gera classes como bg-brand, text-clay-dark, ring-mint, etc. */
+@theme {
+  --color-brand: #486a6e;
+  --color-brand-dark: #355153;
+  --color-mint: #77cac3;
+  --color-clay: #be6f44;
+  --color-clay-dark: #9a4f28;
+  --color-sand: #c49249;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply min-w-80 bg-stone-50 text-slate-800 antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 2px;
+  }
 }
-
-/* ################################################################################## */
-/* O codigo abaixo é para controlar os comentarios */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* ################################################################################## */
