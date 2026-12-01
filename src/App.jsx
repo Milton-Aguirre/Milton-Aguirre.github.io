@@ -21,7 +21,7 @@ const pages = [
 // Gera as rotas de cada idioma: /, /disciplinas, /es, /es/disciplinas, /en, ...
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         {LANGS.flatMap((lang) =>
           pages.map((page) => (

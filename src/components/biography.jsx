@@ -8,7 +8,7 @@ const Biography = () => {
   return (
     <section id="biografia" className="grid scroll-mt-28 items-start gap-8 md:grid-cols-[220px_1fr]">
       <img
-        src="/images/Milton.jpeg"
+        src={`${import.meta.env.BASE_URL}images/Milton.jpeg`}
         alt={t.bio.photoAlt}
         className="mx-auto aspect-square w-48 rounded-2xl object-cover shadow-lg ring-4 ring-white md:w-full"
       />

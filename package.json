@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:usp": "vite build --mode usp",
     "lint": "eslint .",
     "preview": "vite preview"
   },
